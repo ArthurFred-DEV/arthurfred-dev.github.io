@@ -16,10 +16,31 @@ article,dialog{background:#1a172d;border:1px solid var(--line);border-radius:8px
 @media(max-width:800px){.hero{grid-template-columns:100%;gap:36px;padding:40px 0}.art{width:98%;margin:auto}.hero p{width:100%;max-width:570px}h1{font-size:clamp(58px,16vw,88px)}nav{height:66px}.filters button{padding:9px 10px}.brand{font-size:25px}section{padding:32px 0}.btn{gap:6px}.row{gap:16px}footer strong{width:100%}}
 @media(max-width:380px){.links{gap:8px}.btn{padding:11px 7px}.filters button{font-size:13px;padding:9px 7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}article{transition:none}}
+
+.filters{flex-wrap:wrap}
+.personal .category{display:flex;align-items:center}
+.project-icon{width:26px;height:26px;margin-left:auto;flex:none}
+.personal .body{padding-top:15px}
+.project-links{display:inline-flex;align-items:center;gap:20px}
+.project-links a{position:relative}
+.project-links a.demo{color:var(--red)}
+.bottom{gap:12px;flex-wrap:wrap}
+dialog .project-links{flex-wrap:wrap}
+dialog .project-links a{margin:0}
+@media(min-width:901px){
+ .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .grid article{grid-column:span 2}
+ .grid article.personal{grid-column:span 3}
+}
+@media(max-width:440px){
+ .filters{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:5px}
+ .filters button{border:1px solid var(--line);font-size:14px;padding:9px 5px}
+ .bottom,.bottom button{font-size:13px}.project-links{gap:15px}
+}
 </style>
 <body class="playing"><header><nav><a class="brand" href="#">AF<b>.</b></a><div class="links"><a href="#projects" data-en="Projects">Projetos</a><a href="#about" data-en="About">Sobre</a><a href="#contact" data-en="Contact">Contato</a></div><div class="langs"><button aria-pressed="true" lang="pt">PT</button><button aria-pressed="false" lang="en">EN</button></div></nav></header>
 <main><div class="hero"><div><div class="mono" data-en="Software developer">Desenvolvedor de software</div><h1>Arthur<br>Frederico<b>.</b></h1><p data-en="I build web apps for accounting teams and explore artificial intelligence in strategy games.">Desenvolvo aplicações web para equipes de contabilidade e exploro inteligência artificial em jogos de estratégia.</p><div class="actions"><a class="btn" href="#projects"><span data-en="View projects">Ver projetos</span> ↓</a><a class="btn outline" href="https://github.com/ArthurFred-DEV" target="_blank" rel="noopener">GitHub ↗</a><a class="btn outline" href="https://br.linkedin.com/in/arthur-rodrigues-frederico-524a6332a" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div>
-<figure class="art"><canvas id="realm" width="320" height="224" role="img" aria-label="Aethelgard"></canvas><button id="enter"><span data-en="Explore Aethelgard →">Explorar Aethelgard →</span></button></figure></div><section id="projects"><div class="row"><h2 data-en="Selected projects">Projetos em destaque</h2><div class="filters"><button aria-pressed="true" data-en="All">Todos</button><button aria-pressed="false" data-en="Academic">Acadêmicos</button><button aria-pressed="false" data-en="Professional">Profissionais</button></div></div><div class="grid"></div></section>
+<figure class="art"><canvas id="realm" width="320" height="224" role="img" aria-label="Aethelgard"></canvas><button id="enter"><span data-en="Explore Aethelgard →">Explorar Aethelgard →</span></button></figure></div><section id="projects"><div class="row"><h2 data-en="Selected projects">Projetos em destaque</h2><div class="filters"><button aria-pressed="true" data-en="All">Todos</button><button aria-pressed="false" data-en="Academic">Acadêmicos</button><button aria-pressed="false" data-en="Professional">Profissionais</button><button aria-pressed="false" data-en="Personal">Pessoais</button></div></div><div class="grid"></div></section>
 <section id="about"><h2 data-en="About me">Sobre mim</h2><p data-en="I’m Arthur Rodrigues Frederico, a Computer Science graduate from UNIRP. I work with SQL, spreadsheets and web applications to help accounting teams check financial records before importing them.">Sou Arthur Rodrigues Frederico, formado em Ciência da Computação pela UNIRP. Trabalho com SQL, planilhas e aplicações web para ajudar equipes contábeis a conferir dados financeiros antes da importação.</p></section></main>
 <footer id="contact"><strong data-en="Get in touch">Entre em contato</strong><a href="https://github.com/ArthurFred-DEV" target="_blank" rel="noopener">GitHub ↗</a><a href="https://br.linkedin.com/in/arthur-rodrigues-frederico-524a6332a" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></footer>
 <dialog aria-labelledby="detailTitle"><button id="close" aria-label="Fechar">×</button><div id="detail"></div></dialog>
@@ -39,15 +60,59 @@ const projects=[
 ['Reúne 22 ferramentas para organizar, converter e assinar PDFs.','Brings together 22 tools to organize, convert and sign PDFs.'],
 ['A equipe pode juntar e dividir arquivos, tornar digitalizações pesquisáveis com OCR e converter extratos em PDF para OFX.','Staff can merge and split files, make scans searchable with OCR and convert PDF bank statements to OFX.'],
 ['Também permite comparar versões de um documento, proteger PDFs com senha e assinar com certificados A1 ou A3.','Users can also compare document versions, password-protect PDFs and sign with A1 or A3 certificates.'],
-'']
+''],
+['RunaForge','runaforge','#cbacff',['JavaScript','SVG','Canvas'],
+['Planejador de RPG que encontra a melhor combinação de talentos dentro de um limite de pontos.','An RPG planner that finds the best combination of talents within a point budget.'],
+['Escolha entre 39 runas, fixe as que deseja manter e compare a build antes e depois da otimização. Cada escolha inclui os pré-requisitos do caminho.','Choose from 39 runes, pin the ones you want to keep and compare builds before and after optimization. Every choice includes the required path.'],
+['O algoritmo usa programação dinâmica em árvores. Para testar o resultado, a suíte compara o plano escolhido com todas as combinações possíveis em 500 cenários menores.','The solver uses dynamic programming on trees. Tests compare its result with every possible selection across 500 smaller scenarios.'],
+'M12 1L21 12L12 23L3 12Z M12 6L14 10L18 12L14 14L12 18L10 14L6 12L10 10Z'],
+['Concilia','concilia','#7ae1c2',['Python','CSV','JSON'],
+['Compara extrato e livro razão e aponta quais pagamentos têm mais de uma correspondência possível.','Matches bank statements to ledger entries and flags payments with multiple possible matches.'],
+['O algoritmo procura o maior número de pares e depois minimiza as diferenças entre eles. Assim, um pagamento repetido pode ser analisado junto com os demais.','A minimum-cost flow solver maximizes the number of pairs, then minimizes their cost. This lets the program assess recurring payments in context.'],
+['A demonstração usa dados fictícios. Filtre os itens para revisão, examine as alternativas e exporte o resultado em CSV.','The report uses fictional data. Filter the records marked for review, inspect alternative matches and export the results as CSV.'],
+'M3 6H21 M3 11H12 M3 16H9 M12 16L15 19L22 11'],
+['CortaSom','cortasom','#bbafff',['TypeScript','Web Audio API','Vite'],
+['Editor de áudio que detecta pausas e permite ouvir cada corte antes de exportar a gravação.','A browser audio editor that detects pauses and lets you preview each cut before exporting.'],
+['O editor mede a energia de cada canal em janelas de 10 milissegundos. Ajuste o limiar de volume e preserve uma margem para não cortar o início das palavras.','The editor measures each channel in 10-millisecond windows. Adjust the volume threshold and keep a margin to preserve the start of each word.'],
+['O processamento acontece no navegador. A faixa de demonstração tem cinco cortes que reduzem a duração de 24 para 18,65 segundos.','Processing runs in the browser. The demo track has five cuts that reduce its length from 24 to 18.65 seconds.'],
+'M2 10V14 M6 6V18 M10 2V22 M14 8V16 M18 5V19 M22 10V14'],
+['LeadRelay','leadrelay','#ffbf8b',['C#','.NET 8','SQLite'],
+['API que evita cadastros duplicados e entrega as atualizações de um lead em ordem quando o CRM volta ao ar.','An API that prevents duplicate signups and delivers lead updates in order when a CRM comes back online.'],
+['A API grava a mudança e o evento na mesma transação. Se a entrega falha, um serviço em segundo plano tenta de novo sem perder a ordem das versões.','The API stores each change and its event in one transaction. A background worker retries failed deliveries while preserving version order.'],
+['A demonstração reproduz uma execução local com quatro falhas HTTP, reinício do servidor e reenvio dos eventos para um receptor simulado.','The recorded local run shows four HTTP failures, a server restart and a replay of the events to a mock receiver.'],
+'M3 5H16L13 2 M16 5L13 8 M21 19H8L11 16 M8 19L11 22 M3 9V13H6 M21 15V11H18']
 ];
 let en=0,filter=0;
 const q=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),t=(a,b)=>en?b:a;
-const tags=p=>'<div class="tags">'+p[3].map(s=>'<span>'+s+'</span>').join('')+'</div>',link=p=>'<a target="_blank" rel="noopener" href="https://github.com/ArthurFred-DEV/'+p[1]+'">GitHub ↗</a>',cat=i=>i?t('Profissional','Professional'):t('Acadêmico','Academic');
-function render(){
-q('.grid').innerHTML=projects.map((p,i)=>'<article '+(filter&&filter!==(i?2:1)?'hidden':'')+'> <div class="category"><span>0'+(i+1)+'</span> '+cat(i)+'</div><div class="body"><h3>'+p[0]+'</h3><p>'+p[4][en]+'</p>'+tags(p)+'<div class="bottom"><button onclick="openProject('+i+')">'+t('Ver detalhes','View details')+' →</button>'+link(p)+'</div></div></article>').join('')
+const tags=p=>'<div class="tags">'+p[3].map(s=>'<span>'+s+'</span>').join('')+'</div>';
+const category=i=>i===0?1:i<3?2:3;
+const cat=i=>t(['','Acadêmico','Profissional','Pessoal'],['','Academic','Professional','Personal'])[category(i)];
+const personalProjects=()=>t('Projetos pessoais','Personal projects');
+const symbol=p=>p[7]?'<svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="'+p[2]+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+p[7]+'"/></svg>':'';
+function projectLinks(p){
+ const demo=p[7]?'<a class="demo" target="_blank" rel="noopener" href="https://arthurfred-dev.github.io/'+p[1]+'/">'+(p[1]==='leadrelay'?t('Ver execução','View trace'):'Demo')+' ↗</a>':'';
+ return '<div class="project-links">'+demo+'<a target="_blank" rel="noopener" href="https://github.com/ArthurFred-DEV/'+p[1]+'">GitHub ↗</a></div>'
 }
-function openProject(i){let p=projects[i];q('#detail').innerHTML='<small>'+cat(i)+'</small><h2 id="detailTitle">'+p[0]+'</h2><p>'+p[4][en]+'</p><p>'+p[5][en]+'</p><p>'+p[6][en]+'</p>'+tags(p)+link(p);q('dialog').showModal();q('dialog').scrollTop=0}
+function render(){
+ q('.grid').innerHTML=projects.map((p,i)=>'<article class="'+(category(i)===3?'personal':'')+'" '+(filter&&filter!==category(i)?'hidden':'')+'><div class="category"><span>0'+(i+1)+'</span> '+cat(i)+symbol(p)+'</div><div class="body"><h3>'+p[0]+'</h3><p>'+p[4][en]+'</p>'+tags(p)+'<div class="bottom"><button onclick="openProject('+i+')">'+t('Ver detalhes','View details')+' →</button>'+projectLinks(p)+'</div></div></article>').join('')
+}
+function showProjects(){
+ const dialog=q('dialog');
+ q('#detail').innerHTML='<small>Aethelgard</small><h2 id="detailTitle">'+personalProjects()+'</h2>'+
+ projects.map((p,i)=>category(i)===3?'<button class="catalog-item" data-index="'+i+'">'+symbol(p)+'<span><strong>'+p[0]+'</strong>'+p[4][en]+'</span><b>›</b></button>':'').join('');
+ all('.catalog-item').forEach(el=>el.onclick=()=>openProject(+el.dataset.index,true));
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
+ q('.catalog-item').focus({preventScroll:true})
+}
+function openProject(i,fromCatalog=false){
+ let p=projects[i],dialog=q('dialog');
+ const back=fromCatalog?'<button class="catalog-back" onclick="showProjects()">← '+personalProjects()+'</button>':'<small>'+cat(i)+'</small>';
+ q('#detail').innerHTML=back+'<h2 id="detailTitle">'+p[0]+'</h2><p>'+p[4][en]+'</p><p>'+p[5][en]+'</p><p>'+p[6][en]+'</p>'+tags(p)+projectLinks(p);
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
+ if(fromCatalog)q('.catalog-back').focus({preventScroll:true})
+}
 q('#close').onclick=()=>q('dialog').close();
 q('dialog').onclick=e=>{if(e.target===q('dialog'))q('dialog').close()};
 all('[data-en]').forEach(el=>el.dataset.pt=el.textContent);
@@ -221,6 +286,28 @@ body.playing{overflow:hidden;background-color:#090806}
 }
 @media(min-width:701px) and (max-width:940px){#play #keys span:nth-child(2){display:flex}}
 @media(max-width:570px){#play .target:only-child span{max-width:175px}}
+
+#play #catalog{width:auto;gap:9px;padding:0 14px;font-size:16px;letter-spacing:.01em}
+#play #catalog svg{color:var(--gilt)}
+#detail .catalog-item{display:flex;gap:17px;width:100%;text-align:left;align-items:center;padding:16px 0;border-top:1px solid #e1b57840}
+#detail .catalog-item span{color:#ded8eb;font:14px/1.5 system-ui,sans-serif}
+#detail .catalog-item strong{display:block;font:21px/1.25 Georgia,serif;color:#ffdb93;margin-bottom:5px}
+#detail .catalog-item b{margin-left:auto;color:#ffdb93;font:26px Georgia,serif}
+#detail .catalog-item:hover strong,#detail .catalog-back:hover{color:#fff}
+#detail .catalog-back{color:#ffdb93;font-size:15px;padding:5px 0}
+@media(max-width:940px){
+ #play #catalog{position:absolute;right:0;top:calc(100% + 10px);width:max-content;height:34px;padding:0 10px;font-size:14px}
+}
+@media(max-width:420px){
+ #detail .catalog-item{gap:10px;padding:12px 0}
+ #detail .catalog-item span{font-size:13px}
+ #detail .catalog-item strong{font-size:18px}
+ #detail .catalog-item .project-icon{width:22px}
+}
+@media(max-height:480px) and (max-width:940px) and (min-width:540px){
+ #play #catalog{position:static;width:33px;padding:0}
+ #play #catalog span{display:none}
+}
 </style>
 <div id="play" role="region" aria-label="Aethelgard">
 <canvas id="scene" aria-label="Castelo de Aethelgard"></canvas>
@@ -229,6 +316,7 @@ body.playing{overflow:hidden;background-color:#090806}
 <div><div class="fine">Aethelgard</div><div id="chamber" aria-live="polite"></div></div></div>
 <div id="tools" class="corner">
 <button id="return" hidden><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span></span></button>
+<button id="catalog" class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h7l2 2h11v12H2z M2 6V4h7l2 2h9v2 M12 10l1.4 2.6L16 14l-2.6 1.4L12 18l-1.4-2.6L8 14l2.6-1.4z"/></svg><span></span></button>
 <button class="ic" id="sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path id="waves" d="m16 10 5 5m0-5-5 5"/></svg></button>
 <button class="ic" id="guide"><svg viewBox="0 0 24 24"><path d="M2 5.5c3-1.7 7-1.7 10 1 3-2.7 7-2.7 10-1.1v14c-3-1.6-7-1.6-10 1-3-2.6-7-2.6-10-1Z M12 6.5v14 M5 9q2-1 4 .1 M5 13q2-1 4 .1 M15 9q2-1 4 .1 M15 13q2-1 4 .1"/></svg></button>
 <button class="ic" id="translate"></button>
@@ -1189,6 +1277,8 @@ const title=(id,s)=>{let el=q('#'+id);el.title=s;el.setAttribute('aria-label',s)
 function ui(){
  q('#chamber').textContent=roomTitle(room);
  q('#exit span').textContent=t('Portfólio','Portfolio');
+ q('#catalog span').textContent=personalProjects();
+ title('catalog',personalProjects());
  q('#return span').textContent=t('Salão','Hall');
  q('#return').hidden=!room;
  title('return',t('Voltar ao salão','Back to the hall'));
@@ -1225,7 +1315,8 @@ function showInfo(kind){
  }
  dialog.showModal()
 }
-function refreshLang(){ui();document.title=active?'Aethelgard · Arthur Frederico':'Arthur Frederico · '+t('Portfólio','Portfolio')}
+function refreshLang(){ui();if(W)updatePins();document.title=active?'Aethelgard · Arthur Frederico':'Arthur Frederico · '+t('Portfólio','Portfolio')}
+q('#catalog').onclick=()=>{if(!transition&&!dialog.open){cancelMove();showProjects()}};
 q('#who').onclick=()=>showInfo('me');q('#guide').onclick=()=>showInfo('guide');
 q('#translate').onclick=()=>{all('.langs button')[1-en].click();refreshLang()};
 q('#return').onclick=()=>switchRoom(0);
@@ -1485,6 +1576,16 @@ function animate(now){
 }
 window.addEventListener('resize',()=>{lastRender=0;lastTime=0});
 play.tabIndex=-1;build(0);togglePlay(true);requestAnimationFrame(animate);
+function openCollection(){
+ if(!['#pessoais','#personal'].includes(location.hash))return;
+ if(dialog.open)dialog.close();
+ togglePlay(false);
+ all('.langs button')[location.hash==='#personal'?1:0].click();
+ all('.filters button')[3].click();
+ q('#projects').scrollIntoView({behavior:'instant'})
+}
+window.addEventListener('hashchange',openCollection);
+openCollection();
 
 
 })();</script></body></html>
