@@ -61,6 +61,7 @@ const projects=[
 ['A equipe pode juntar e dividir arquivos, tornar digitalizações pesquisáveis com OCR e converter extratos em PDF para OFX.','Staff can merge and split files, make scans searchable with OCR and convert PDF bank statements to OFX.'],
 ['Também permite comparar versões de um documento, proteger PDFs com senha e assinar com certificados A1 ou A3.','Users can also compare document versions, password-protect PDFs and sign with A1 or A3 certificates.'],
 ''],
+["XequeLab","xeque-lab","#dfb78a",["Elm","FEN","elm-test"],["Laboratório de xadrez que procura mates forçados em até dois lances e mostra cada defesa possível.","A chess lab that finds forced mates in up to two moves and shows every possible defense."],["O motor em Elm gera os lances legais, simula as respostas adversárias e descarta a linha assim que encontra uma defesa que evita o mate.","The Elm engine generates legal moves, tries the opposing replies and discards a line as soon as a defense avoids mate."],["Explore 11 finais ou importe uma posição FEN com até seis peças, sem peões, e compare as variantes no tabuleiro.","Explore 11 studies or import a pawnless FEN position with up to six pieces to compare variations on the board."],"M4 21H20L18 17H6Z M7 17Q6 12 12 9L6 12L3 10L9 4L9 2L13 4Q20 6 18 17 M9 7H10"],
 ['RunaForge','runaforge','#cbacff',['JavaScript','SVG','Canvas'],
 ['Planejador de RPG que encontra a melhor combinação de talentos dentro de um limite de pontos.','An RPG planner that finds the best combination of talents within a point budget.'],
 ['Escolha entre 39 runas, fixe as que deseja manter e compare a build antes e depois da otimização. Cada escolha inclui os pré-requisitos do caminho.','Choose from 39 runes, pin the ones you want to keep and compare builds before and after optimization. Every choice includes the required path.'],
@@ -94,20 +95,21 @@ function projectLinks(p){
  return '<div class="project-links">'+demo+'<a target="_blank" rel="noopener" href="https://github.com/ArthurFred-DEV/'+p[1]+'">GitHub ↗</a></div>'
 }
 function render(){
- q('.grid').innerHTML=projects.map((p,i)=>'<article class="'+(category(i)===3?'personal':'')+'" '+(filter&&filter!==category(i)?'hidden':'')+'><div class="category"><span>0'+(i+1)+'</span> '+cat(i)+symbol(p)+'</div><div class="body"><h3>'+p[0]+'</h3><p>'+p[4][en]+'</p>'+tags(p)+'<div class="bottom"><button onclick="openProject('+i+')">'+t('Ver detalhes','View details')+' →</button>'+projectLinks(p)+'</div></div></article>').join('')
+ q('.grid').innerHTML=projects.map((p,i)=>'<article class="'+(category(i)===3?'personal':'')+'" '+(filter&&filter!==category(i)?'hidden':'')+'><div class="category"><span>'+String(i+1).padStart(2,'0')+'</span> '+cat(i)+symbol(p)+'</div><div class="body"><h3>'+p[0]+'</h3><p>'+p[4][en]+'</p>'+tags(p)+'<div class="bottom"><button onclick="openProject('+i+')">'+t('Ver detalhes','View details')+' →</button>'+projectLinks(p)+'</div></div></article>').join('')
 }
-function showProjects(){
+function showProjects(last=3){
  const dialog=q('dialog');
  q('#detail').innerHTML='<small>Aethelgard</small><h2 id="detailTitle">'+personalProjects()+'</h2>'+
- projects.map((p,i)=>category(i)===3?'<button class="catalog-item" data-index="'+i+'">'+symbol(p)+'<span><strong>'+p[0]+'</strong>'+p[4][en]+'</span><b>›</b></button>':'').join('');
+ projects.map((p,i)=>category(i)===3?'<button class="catalog-item catalog-index" data-index="'+i+'">'+symbol(p)+'<span><strong>'+p[0]+'</strong>'+p[4][en]+'</span><b>›</b></button>':'').join('');
  all('.catalog-item').forEach(el=>el.onclick=()=>openProject(+el.dataset.index,true));
  if(!dialog.open)dialog.showModal();
  dialog.scrollTop=0;
- q('.catalog-item').focus({preventScroll:true})
+ const item=q('.catalog-item[data-index="'+last+'"]');
+ item.focus({preventScroll:true});item.scrollIntoView({block:'nearest',behavior:'instant'})
 }
 function openProject(i,fromCatalog=false){
  let p=projects[i],dialog=q('dialog');
- const back=fromCatalog?'<button class="catalog-back" onclick="showProjects()">← '+personalProjects()+'</button>':'<small>'+cat(i)+'</small>';
+ const back=fromCatalog?'<button class="catalog-back" onclick="showProjects('+i+')">← '+personalProjects()+'</button>':'<small>'+cat(i)+'</small>';
  q('#detail').innerHTML=back+'<h2 id="detailTitle">'+p[0]+'</h2><p>'+p[4][en]+'</p><p>'+p[5][en]+'</p><p>'+p[6][en]+'</p>'+tags(p)+projectLinks(p);
  if(!dialog.open)dialog.showModal();
  dialog.scrollTop=0;
@@ -293,6 +295,7 @@ body.playing{overflow:hidden;background-color:#090806}
 #detail .catalog-item span{color:#ded8eb;font:14px/1.5 system-ui,sans-serif}
 #detail .catalog-item strong{display:block;font:21px/1.25 Georgia,serif;color:#ffdb93;margin-bottom:5px}
 #detail .catalog-item b{margin-left:auto;color:#ffdb93;font:26px Georgia,serif}
+.playing dialog:has(.catalog-item){width:min(94vw,740px);scrollbar-color:#826e92 #191633;scrollbar-width:thin}
 #detail .catalog-item:hover strong,#detail .catalog-back:hover{color:#fff}
 #detail .catalog-back{color:#ffdb93;font-size:15px;padding:5px 0}
 @media(max-width:940px){
