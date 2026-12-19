@@ -21,6 +21,28 @@ article,dialog{background:#1a172d;border:1px solid var(--line);border-radius:8px
 .personal .category{display:flex;align-items:center}
 .project-icon{width:26px;height:26px;margin-left:auto;flex:none}
 .personal .body{padding-top:15px}
+article.personal{min-width:0}
+.project-preview{display:block;width:100%;height:auto;background:#100f20}
+.personal .project-preview{aspect-ratio:8/5;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.playing .personal .project-preview{display:none}
+dialog:has(.project-sheet){width:min(94vw,1140px);max-width:94vw;max-height:89dvh;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#826e92 #191633}
+.project-sheet{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:start;gap:clamp(24px,3vw,40px)}
+.project-sheet .project-preview{border-radius:5px;box-shadow:0 0 0 1px #ffcf8833,0 12px 28px #09051c40}
+.project-sheet p{line-height:1.55;margin-bottom:16px}
+.project-sheet .tags{margin:20px 0}
+.project-sheet .project-links{gap:12px 24px}
+@media(max-width:920px){
+ body dialog:has(.project-sheet){width:min(94vw,670px);padding:clamp(21px,5vw,36px)}
+ .project-sheet{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media(max-width:540px){
+ body.playing dialog:has(.project-sheet){padding:22px}
+ #detail:has(.project-sheet) h2{margin:12px 0 16px}
+ #detail .project-sheet p{font-size:15px;line-height:1.5;margin-bottom:13px}
+ #detail .project-sheet .tags{margin:16px 0 20px}
+ #detail .project-sheet .tags span{font-size:12px;padding:5px 7px}
+ #detail .project-sheet .project-links a{margin:0}
+}
 .project-links{display:inline-flex;align-items:center;gap:20px}
 .project-links a{position:relative}
 .project-links a.demo{color:var(--red)}
@@ -61,7 +83,11 @@ const projects=[
 ['A equipe pode juntar e dividir arquivos, tornar digitalizações pesquisáveis com OCR e converter extratos em PDF para OFX.','Staff can merge and split files, make scans searchable with OCR and convert PDF bank statements to OFX.'],
 ['Também permite comparar versões de um documento, proteger PDFs com senha e assinar com certificados A1 ou A3.','Users can also compare document versions, password-protect PDFs and sign with A1 or A3 certificates.'],
 ''],
-["Lúmina Studio","lumina-studio","#f6aecc",["Dart","Java","Spring Boot","H2"],["SaaS para salões de beleza com agenda por profissional, histórico de clientes e controle de receitas.","A salon SaaS with staff calendars, client histories and revenue tracking."],["Cada salão tem uma conta e dados separados. O servidor impede duas reservas simultâneas para o mesmo profissional e preserva o preço e a duração de cada atendimento.","Each salon has its own account and isolated records. The server prevents double bookings and preserves the price and duration of each appointment."],["A demonstração usa dados fictícios no navegador. O repositório inclui a aplicação completa com autenticação e banco persistente.","The browser demo uses fictional data. The repository includes the full application with sign-in and persistent storage."],"M12 21Q-1 19 2 8Q12 9 12 21Q25 19 22 8Q12 9 12 21 M7 9Q8 4 12 2Q16 4 17 9"],
+["Lúmina Studio","lumina-studio","#f6aecc",["Dart","Cloudflare Workers","D1","Spring Boot"],
+["Agenda por profissional, histórico de clientes e controle de receitas para salões de beleza. A demo pública usa dados fictícios.","A salon app with staff calendars, client histories and revenue tracking. The public demo uses fictional data."],
+["Cada salão tem sua própria conta. O servidor mantém os dados separados e evita que um profissional receba duas reservas no mesmo horário.","Each salon has its own account. The server keeps records separate and prevents double bookings for each staff member."],
+["A interface em Dart se conecta ao servidor hospedado no Cloudflare Workers com banco D1. A versão local usa Spring Boot e H2.","The Dart interface connects to a server hosted on Cloudflare Workers with a D1 database. The local version uses Spring Boot and H2."],
+"M12 21Q-1 19 2 8Q12 9 12 21Q25 19 22 8Q12 9 12 21 M7 9Q8 4 12 2Q16 4 17 9"],
 ["Rota Fria","rota-fria","#76e1de",["Zig","WebAssembly","Otimização"],["Planejador logístico que compara rotas de coleta e entrega com restrições de horário e capacidade.","A logistics planner that compares pickup and delivery routes with time windows and capacity limits."],["O motor em Zig calcula uma rota ótima para cenários pequenos e compara o resultado com a estratégia de visitar a parada viável mais próxima.","A Zig solver computes an optimal route for small instances and compares it with picking the nearest feasible stop."],["Altere as condições da operação e observe quando uma entrega deixa de ser viável. A simulação roda localmente pelo WebAssembly.","Change the operating conditions to see when a delivery becomes infeasible. The simulation runs locally through WebAssembly."],"M7 5A2 2 0 1 1 3 5A2 2 0 1 1 7 5 M7 5H17A4 4 0 0 1 17 13H7A3 3 0 0 0 7 19H16 M21 19A2 2 0 1 1 17 19A2 2 0 1 1 21 19"],
 ["Quorum Lab","quorum-lab","#99bfff",["Go","WebAssembly","Raft"],["Simulador de sistemas distribuídos que mostra como réplicas elegem um líder e chegam a um consenso.","A distributed systems simulator that shows how replicas elect a leader and reach consensus."],["Isole um nó da rede, envie comandos e acompanhe as entradas que cada réplica consegue confirmar. Reconecte o grupo para inspecionar a recuperação.","Isolate a node, issue commands and track which entries the replicas can commit. Reconnect the group to examine recovery."],["A mesma implementação de Raft em Go executa os testes e a simulação interativa no navegador com WebAssembly.","The same Go implementation of Raft powers both the tests and the interactive WebAssembly simulation in the browser."],"M15 5A3 3 0 1 1 9 5A3 3 0 1 1 15 5 M8 18A3 3 0 1 1 2 18A3 3 0 1 1 8 18 M22 18A3 3 0 1 1 16 18A3 3 0 1 1 22 18 M6 15L10 8 M14 8L18 15 M8 18H16"],
 ["XequeLab","xeque-lab","#dfb78a",["Elm","FEN","elm-test"],["Laboratório de xadrez que procura mates forçados em até dois lances e mostra cada defesa possível.","A chess lab that finds forced mates in up to two moves and shows every possible defense."],["O motor em Elm gera os lances legais, simula as respostas adversárias e descarta a linha assim que encontra uma defesa que evita o mate.","The Elm engine generates legal moves, tries the opposing replies and discards a line as soon as a defense avoids mate."],["Explore 11 finais ou importe uma posição FEN com até seis peças, sem peões, e compare as variantes no tabuleiro.","Explore 11 studies or import a pawnless FEN position with up to six pieces to compare variations on the board."],"M4 21H20L18 17H6Z M7 17Q6 12 12 9L6 12L3 10L9 4L9 2L13 4Q20 6 18 17 M9 7H10"],
@@ -92,13 +118,29 @@ const tags=p=>'<div class="tags">'+p[3].map(s=>'<span>'+s+'</span>').join('')+'<
 const category=i=>i===0?1:i<3?2:3;
 const cat=i=>t(['','Acadêmico','Profissional','Pessoal'],['','Academic','Professional','Personal'])[category(i)];
 const personalProjects=()=>t('Projetos pessoais','Personal projects');
+const previewDescriptions={
+ 'lumina-studio':['Agenda diária de três profissionais com horários de atendimento.','Daily appointments for three salon professionals.'],
+ 'rota-fria':['Mapa de Porto Claro e itinerário com dez paradas.','Porto Claro map and ten-stop itinerary.'],
+ 'quorum-lab':['Rede dividida e registros replicados em cinco servidores.','Partitioned network and replicated logs on five servers.'],
+ 'xeque-lab':['Tabuleiro com um problema de mate em um lance.','Chessboard with a mate-in-one puzzle.'],
+ runaforge:['Árvore circular de talentos com as runas escolhidas em destaque.','Circular talent tree with selected runes highlighted.'],
+ concilia:['Comparação de lançamentos do extrato bancário e do livro razão.','Comparison of bank statement and ledger entries.'],
+ cortasom:['Forma de onda estéreo com cinco cortes de silêncio destacados.','Stereo waveform with five silent intervals marked for removal.'],
+ leadrelay:['Linha do tempo das falhas e reenvios de eventos ao CRM.','Timeline of failed deliveries and retries to the CRM.']
+};
+function preview(p,detail=false){
+ const name='./previews/'+p[1]+'-',description=previewDescriptions[p[1]];
+ if(!description)return '';
+ const sizes=detail?'(max-width:700px) 84vw,(max-width:920px) 600px,min(50vw,600px)':'(max-width:700px) 89vw,min(44vw,570px)';
+ return '<img class="project-preview" loading="'+(detail?'eager':'lazy')+'" decoding="async" width="816" height="510" src="'+name+'816.webp" srcset="'+name+'480.webp 480w, '+name+'816.webp 816w" sizes="'+sizes+'" alt="'+description[en]+'">'
+}
 const symbol=p=>p[7]?'<svg class="project-icon" viewBox="0 0 24 24" fill="none" stroke="'+p[2]+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+p[7]+'"/></svg>':'';
 function projectLinks(p){
  const demo=p[7]?'<a class="demo" target="_blank" rel="noopener" href="https://arthurfred-dev.github.io/'+p[1]+'/">'+(p[1]==='leadrelay'?t('Ver execução','View trace'):'Demo')+' ↗</a>':'';
  return '<div class="project-links">'+demo+'<a target="_blank" rel="noopener" href="https://github.com/ArthurFred-DEV/'+p[1]+'">GitHub ↗</a></div>'
 }
 function render(){
- q('.grid').innerHTML=projects.map((p,i)=>'<article class="'+(category(i)===3?'personal':'')+'" '+(filter&&filter!==category(i)?'hidden':'')+'><div class="category"><span>'+String(i+1).padStart(2,'0')+'</span> '+cat(i)+symbol(p)+'</div><div class="body"><h3>'+p[0]+'</h3><p>'+p[4][en]+'</p>'+tags(p)+'<div class="bottom"><button onclick="openProject('+i+')">'+t('Ver detalhes','View details')+' →</button>'+projectLinks(p)+'</div></div></article>').join('')
+ q('.grid').innerHTML=projects.map((p,i)=>'<article class="'+(category(i)===3?'personal':'')+'" '+(filter&&filter!==category(i)?'hidden':'')+'>'+preview(p)+'<div class="category"><span>'+String(i+1).padStart(2,'0')+'</span> '+cat(i)+symbol(p)+'</div><div class="body"><h3>'+p[0]+'</h3><p>'+p[4][en]+'</p>'+tags(p)+'<div class="bottom"><button onclick="openProject('+i+')">'+t('Ver detalhes','View details')+' →</button>'+projectLinks(p)+'</div></div></article>').join('')
 }
 function showProjects(last=3){
  const dialog=q('dialog');
@@ -113,7 +155,9 @@ function showProjects(last=3){
 function openProject(i,fromCatalog=false){
  let p=projects[i],dialog=q('dialog');
  const back=fromCatalog?'<button class="catalog-back" onclick="showProjects('+i+')">← '+personalProjects()+'</button>':'<small>'+cat(i)+'</small>';
- q('#detail').innerHTML=back+'<h2 id="detailTitle">'+p[0]+'</h2><p>'+p[4][en]+'</p><p>'+p[5][en]+'</p><p>'+p[6][en]+'</p>'+tags(p)+projectLinks(p);
+ const description='<p>'+p[4][en]+'</p><p>'+p[5][en]+'</p><p>'+p[6][en]+'</p>'+tags(p)+projectLinks(p);
+ const content=category(i)===3?'<div class="project-sheet">'+preview(p,true)+'<div>'+description+'</div></div>':description;
+ q('#detail').innerHTML=back+'<h2 id="detailTitle">'+p[0]+'</h2>'+content;
  if(!dialog.open)dialog.showModal();
  dialog.scrollTop=0;
  if(fromCatalog)q('.catalog-back').focus({preventScroll:true})
